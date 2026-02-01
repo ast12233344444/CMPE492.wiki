@@ -12,5 +12,14 @@ then we mentioned what we might work on in this project, we decided to work on e
 
 however for the time being we decided to take more basic steps. tasks we decided to do right now are:
 * [ ] searching literature for tasks for which we will carve the networks we get. possibly making our own ones.
+> I have found 3 common benchmarks used in benchmarking automated circuit finding algorithms, all 3 have human detected circuitry on spesific models to compare the algortihm detected circuits against 
+> * [IOI](https://arxiv.org/abs/2211.00593) this carves the circuitry from GPT2-small model
+> * [GreaterThan](https://arxiv.org/abs/2305.00586) this also carves circuitry from GPT2-small model
+> * [Docstring](https://www.alignmentforum.org/posts/u6KXXmKFbXfWzoAXn/a-circuit-for-python-docstrings-in-a-4-layer-attention-only) this carves from a 4 layer transformer accessible from transformerlens library by loading as ```HookedTransformer.from_pretrained( "attn-only-4l")```
 * [ ] searching literature for different approaches on automated circuit discovery, and implementing them. to get a grasp on what has been done and what can be done.
+> I'm still erading papers & implementations yet, but some of the papers i've found:
+> * [ACDC](https://arxiv.org/abs/2304.14997) [code](https://github.com/ArthurConmy/Automatic-Circuit-Discovery)
+> * [Edge Attribution Patching](https://arxiv.org/abs/2310.10348) this paper aims to calculate edge importances in 2 forward and 1 backward pass, by approximating individual activations' effect on result via 1st order taylor expansion. [code](https://github.com/Aaquib111/edge-attribution-patching/tree/minimal-implementation)
+> * [Edge Attribution Patching w Integrated Gradients](https://arxiv.org/abs/2403.17806) this paper builds on the previous paper and changes one big exrtapolation to multiple small ones, gets higher faithfullness in original model than EAP by this. [code](https://github.com/hannamw/eap-ig)
+> * [Sparse Feature Circuits](https://arxiv.org/abs/2403.19647) still reading this one.
 * [ ] getting access to school's GPU cluster, to make our experiments.
