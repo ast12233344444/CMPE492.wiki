@@ -17,6 +17,7 @@ we will carve the networks we get. possibly making our own ones.
 > * [IOI](https://arxiv.org/abs/2211.00593) this carves the circuitry from GPT2-small model
 > * [GreaterThan](https://arxiv.org/abs/2305.00586) this also carves circuitry from GPT2-small model
 > * [Docstring](https://www.alignmentforum.org/posts/u6KXXmKFbXfWzoAXn/a-circuit-for-python-docstrings-in-a-4-layer-attention-only) this carves from a 4 layer transformer accessible from transformerlens library by loading as ```HookedTransformer.from_pretrained( "attn-only-4l")```
+> * in general most methods require a corrupted sample for each clean one, and hence most datasets include a mild corruptability of each query in them, in gegneral, clean versions have some implications on the next token, and corrupted versions try to be as similar to the clean ones while avoiding the implication, programming languages are a good way to represent this, for example, in java ```int[] data1 = {1,2};data1 = new``` is likely be followed by ```int```(or ```int[]```) token, but the sentence ```int[] data1 = {1,2};data2= new``` does not have that implication, while being almost identical in terms of the shape
 * [ ] searching literature for different approaches on automated circuit discovery, and implementing them. to get a grasp on what has been done and what can be done.
 > I'm still erading papers & implementations yet, but some of the papers i've found:
 > * [ACDC](https://arxiv.org/abs/2304.14997) [code](https://github.com/ArthurConmy/Automatic-Circuit-Discovery)
