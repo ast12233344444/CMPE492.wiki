@@ -13,7 +13,7 @@ $$s.t.$$ $$||v_k||_2 = 1 \quad \forall k$$
 
 **and we can write transformation from pre to post attention as:**
 
-$$[\text{token}]_i := \sum_{h \in H} \sum_{j=1}^{n_{\text{token}}} \left[ \frac{\exp({A'}^{(h)}_{ij})}{\sum_{k=1}^{n_{\text{token}}} \exp({A'}^{(h)}_{ik})} \cdot W_O^{(h)} \cdot W_V^{(h)} \cdot [\text{token}]_j \right]$$
+$$[\text{token}]_i := [\text{token}]_i + \sum_{h \in H} \sum_{j=1}^{n_{\text{token}}} \left[ \frac{\exp({A'}^{(h)}_{ij})}{\sum_{k=1}^{n_{\text{token}}} \exp({A'}^{(h)}_{ik})} \cdot W_O^{(h)} \cdot W_V^{(h)} \cdot [\text{token}]_j \right]$$
 
 where $$H$$ is set of all heads in a layer and the matrix $$A'$$ is the pre-softmax attention matrix, which we'll investigate under $$QK$$ circuit
 
@@ -43,6 +43,7 @@ $${A'}^{(h)}_{ij} = x_i \cdot W_Q^T W_K x_j = \left( \sum_{k=1}^{n_{\text{sae}}+
 
 $${A'}^{(h)}_{ij} = \sum_{k=1}^{n_{\text{sae}}+1} \sum_{m=1}^{n_{\text{sae}}+1} a_{ik} \cdot a_{jm} \cdot [ v_k^T W_Q^{(h)^T} W_K^{(h)} v_m ]$$
 
+(we added bias term to summation as another feature vecotr, with constant activation 1)
 from here, we can hypothesize that at each layer, an attetnion head given have tendency to carry certain features to some other features under  transformation dictated by $$OV$$ circuit, however as much as it is easy to think that way, this might not be the case in practice and we must experiment on our candidate features to see if they really 'absorb' on another, as some features may be highly coupled in the activations, but may have neutralising effects, since those features are 'packaged' together all the time, we might not see the carrying effect proposed by this derivation in practice.
 
 ## visualising features:
