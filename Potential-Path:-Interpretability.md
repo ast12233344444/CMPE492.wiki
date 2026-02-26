@@ -51,3 +51,7 @@ from here, we can hypothesize that at each layer, an attetnion head given have t
 of course, finding the feature interactions doesn't mean a lot if we can't find what they mean in the first place one [recent paper](https://neurips.cc/virtual/2025/loc/san-diego/poster/118006) i found does this interpretation by finding the images at which the feature is activated the most, and manually interpret those images
 
 alternatively, we can try to make interpretations similar to the ones [here](https://distill.pub/2020/circuits/zoom-in/) one problem that we might encounter is that ViT's seperate images into patches, which might give ugly results for our purpose, to deal with this issue we might try generating 'on manifold' images by parametrizing the latent space of a generator model instead of the full input space, which has way more degrees of freedom. a similar methodology is employed [here](https://arxiv.org/abs/1812.00740) for generating on-manifold adversarial examples.
+
+## novelty
+
+while there's a lot of work done on especially SAE's in mechanistical interpretability, the method is fairly new, and i couldn't find a work doing feature interactions exactly in the way i stated above -might be that i'm missing something-
