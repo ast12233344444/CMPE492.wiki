@@ -10,7 +10,7 @@ similar to what we have did previously, if we say $$act_i$$ to a token in residu
 
 $$LN(act_i) = b_{LN} + W_{LN} \cdot \frac{act_i - \mu_i \vec{1}}{\sigma_i} = W_{LN} \cdot \frac{(\sum f_{ij} V_j + \varepsilon) - \mu_i \vec{1}}{\sigma_i} + b_{LN}$$
 
-Afterwards, we can decompose all the feature vectors to $$O_j$$ and $$P_j$$ and $$\varepsilon$$ to $$\varepsilon_o$$ and $$\varepsilon_p$$ for components orthogonal and parallel to the vector $$\vec{1}$$ respectively: 
+Where $$W_{LN}$$ is a Diagonal matrix, afterwards, we can decompose all the feature vectors to $$O_j$$ and $$P_j$$ and $$\varepsilon$$ to $$\varepsilon_o$$ and $$\varepsilon_p$$ for components orthogonal and parallel to the vector $$\vec{1}$$ respectively: 
 
 
 $$LN(act_i) = b_{LN} + W_{LN} \cdot \frac{\sum f_{ij} O_j + \varepsilon_o + \underbrace{\sum f_{ij} P_j + \varepsilon_p - \mu_i \vec{1}}_{\text{cancel out}}}{\sigma_i}$$
